@@ -19,6 +19,22 @@ Abre em `http://localhost:5173`. Progresso é salvo automaticamente no IndexedDB
 - **XP e trilha com bloqueio progressivo** de lições.
 - Zero backend: tudo roda e persiste localmente.
 
+## Sincronização entre dispositivos (opcional)
+
+Por padrão o progresso fica só no navegador (IndexedDB). Pra sincronizar entre celular e PC, dá pra ligar uma nuvem gratuita (Supabase):
+
+1. Crie uma conta e um projeto em [supabase.com](https://supabase.com) (plano free é suficiente).
+2. No projeto, vá em **SQL Editor** e rode o conteúdo de `supabase-setup.sql` (cria a tabela e a política de acesso).
+3. Vá em **Project Settings > API** e copie a **Project URL** e a **anon public key**.
+4. Copie `.env.example` pra `.env` e preencha com esses dois valores. Rode `npm run dev` de novo.
+5. Na Vercel: **Project Settings > Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com os mesmos valores, e redeploy.
+6. **Use sempre o domínio de produção da Vercel** (`seu-projeto.vercel.app`), não a URL de preview que muda a cada deploy — o navegador trata URLs diferentes como sites diferentes e o IndexedDB local não segue junto.
+7. No app, clique no ícone de nuvem no topo, escolha um código pessoal (qualquer texto, só seu) e clique em "Vincular". Use o mesmo código em todos os aparelhos.
+
+Quem sabe o código pode ler e alterar esse progresso — não é um sistema de autenticação de verdade, é mais parecido com uma senha de wifi. Suficiente pra progresso de estudo pessoal.
+
+Sem configurar isso, o app funciona normalmente — só fica sem sincronizar entre aparelhos.
+
 ## O que foi cortado do spec original (de propósito)
 
 Unidades 5-7 (INSERT/UPDATE/DELETE, CREATE TABLE, avaliação final), as áreas Praticar/Desafios/Estatísticas/Revisão, sequência diária, corações e conquistas. A ideia foi validar primeiro o motor central — execução real de SQL + validação por resultado — antes de investir em mais conteúdo e gamificação. Ver `src/curriculum/units.js` pra entender a estrutura e adicionar as próximas unidades seguindo o mesmo padrão.

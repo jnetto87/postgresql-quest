@@ -8,6 +8,7 @@ const DEFAULT_PROGRESS = {
   xp: 0,
   completedLessons: [], // array de lessonId
   completedExercises: {}, // { lessonId: [exerciseId, ...] }
+  updatedAt: 0, // timestamp (ms) da última alteração — usado pela sincronização
 };
 
 let dbPromise = null;
@@ -31,10 +32,16 @@ export async function loadProgress() {
   return saved ? { ...DEFAULT_PROGRESS, ...saved } : { ...DEFAULT_PROGRESS };
 }
 
-export async function saveProgress(progress) {
+/**
+ * Salva localmente. touch=true (padrão) atualiza updatedAt — use false
+ * só quando estiver gravando uma versão que já veio com seu próprio
+ * timestamp (ex: vinda da nuvem), pra não fingir que mudou agora.
+ */
+export async function saveProgress(progress, touch = true) {
   const db = await getIdb();
-  await db.put(STORE_NAME, progress, KEY);
-  return progress;
+  const toSave = touch ? { ...progress, updatedAt: Date.now() } : progress;
+  await db.put(STORE_NAME, toSave, KEY);
+  return toSave;
 }
 
 export const XP_PER_EXERCISE = 10;
