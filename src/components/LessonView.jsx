@@ -5,6 +5,8 @@ import WriteSqlExercise from './exercises/WriteSqlExercise.jsx';
 import FillBlankExercise from './exercises/FillBlankExercise.jsx';
 import FindErrorExercise from './exercises/FindErrorExercise.jsx';
 import { resetDemoData, runReferenceQuery } from '../database/db.js';
+// setupSql opcional no exemplo: roda antes do SELECT de demonstração,
+// pra mostrar o efeito de um INSERT/UPDATE/DELETE/CREATE TABLE.
 
 const EXERCISE_COMPONENTS = {
   write_sql: WriteSqlExercise,
@@ -21,6 +23,9 @@ export default function LessonView({ unit, lesson, onBack, onComplete, completeE
     let cancelled = false;
     setLoadingDb(true);
     resetDemoData().then(async () => {
+      if (lesson.example.setupSql) {
+        await runReferenceQuery(lesson.example.setupSql);
+      }
       const res = await runReferenceQuery(lesson.example.sql);
       if (!cancelled) {
         setExampleResult(res);

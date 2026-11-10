@@ -417,6 +417,344 @@ export const UNITS = [
       },
     ],
   },
+
+  {
+    id: 'u5',
+    number: 5,
+    title: 'Manipulando Dados',
+    description: 'INSERT INTO, VALUES, UPDATE, SET e DELETE — e os cuidados ao alterar e excluir dados.',
+    lessons: [
+      {
+        id: 'u5l1',
+        title: 'INSERT INTO: adicionando registros',
+        intro:
+          'INSERT INTO tabela (colunas) VALUES (valores); cria uma linha nova. Cada valor em VALUES corresponde, na mesma ordem, à coluna listada antes dele — a primeira coluna recebe o primeiro valor, e assim por diante.',
+        example: {
+          setupSql:
+            "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (9, 'Fone Bluetooth', 'Eletronicos', 129.90, 20);",
+          sql: 'SELECT * FROM produtos WHERE id = 9;',
+          caption: 'Depois do INSERT, uma consulta SELECT confirma que a linha nova está lá.',
+        },
+        exercises: [
+          {
+            id: 'u5l1e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt:
+              "Insira um novo cliente: id 9, nome 'Igor Prado', email 'igor.prado@email.com', cidade 'Manaus', idade 29, data_cadastro '2024-07-01'.",
+            referenceSql:
+              "INSERT INTO clientes (id, nome, email, cidade, idade, data_cadastro) VALUES (9, 'Igor Prado', 'igor.prado@email.com', 'Manaus', 29, '2024-07-01');",
+            verifyQuery: 'SELECT id, nome, email, cidade, idade, data_cadastro FROM clientes WHERE id = 9;',
+            hint: 'Liste as colunas entre parênteses na mesma ordem dos valores em VALUES, com textos entre aspas simples.',
+            explanation:
+              'INSERT INTO clientes (colunas) VALUES (valores) cria uma linha nova na tabela clientes. A ordem dos valores precisa bater exatamente com a ordem das colunas declaradas.',
+          },
+          {
+            id: 'u5l1e2',
+            type: 'fill_blank',
+            template: "INSERT INTO produtos (id, nome, preco) ___ (10, 'Suporte de Celular', 39.90);",
+            correctAnswers: ['VALUES'],
+            hint: 'Palavra que introduz a lista de valores a inserir.',
+            explanation:
+              'VALUES introduz os valores que serão inseridos, na mesma ordem das colunas listadas logo antes.',
+          },
+        ],
+      },
+      {
+        id: 'u5l2',
+        title: 'UPDATE e SET: alterando registros',
+        intro:
+          'UPDATE tabela SET coluna = valor WHERE condicao; altera dados já existentes. O WHERE aqui é crítico: sem ele, TODAS as linhas da tabela são alteradas, não só a que você queria. Sempre confira o WHERE antes de rodar um UPDATE.',
+        example: {
+          setupSql: 'UPDATE produtos SET estoque = 0 WHERE id = 3;',
+          sql: 'SELECT id, nome, estoque FROM produtos WHERE id = 3;',
+          caption: 'SET define o novo valor da coluna; WHERE garante que só a linha certa seja alterada.',
+        },
+        exercises: [
+          {
+            id: 'u5l2e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt: 'Atualize o preço do produto com id 2 para 79.90.',
+            referenceSql: 'UPDATE produtos SET preco = 79.90 WHERE id = 2;',
+            verifyQuery: 'SELECT id, nome, preco FROM produtos WHERE id = 2;',
+            hint: 'UPDATE tabela SET coluna = valor WHERE condicao;',
+            explanation:
+              'UPDATE produtos SET preco = 79.90 WHERE id = 2; altera só a linha com id 2 — o WHERE é o que impede que todas as outras linhas também mudem.',
+          },
+          {
+            id: 'u5l2e2',
+            type: 'find_error',
+            buggyQuery: "UPDATE clientes SET cidade = 'Fortaleza';",
+            options: [
+              { id: 'a', text: 'Falta o WHERE — sem ele, TODOS os clientes terão a cidade alterada' },
+              { id: 'b', text: 'SET deveria ser WHERE' },
+              { id: 'c', text: 'Falta a palavra INTO depois de UPDATE' },
+              { id: 'd', text: "'Fortaleza' deveria estar sem aspas" },
+            ],
+            correctOptionId: 'a',
+            hint: 'Pense no que acontece quando nenhuma condição é dada.',
+            explanation:
+              'Um UPDATE sem WHERE afeta TODAS as linhas da tabela — um dos erros mais perigosos e mais comuns em SQL. Sempre revise o WHERE antes de confirmar um UPDATE.',
+          },
+        ],
+      },
+      {
+        id: 'u5l3',
+        title: 'DELETE: removendo registros',
+        intro:
+          'DELETE FROM tabela WHERE condicao; remove linhas. O mesmo cuidado do UPDATE se aplica aqui: sem WHERE, a tabela inteira fica vazia.',
+        example: {
+          setupSql: 'DELETE FROM pedidos WHERE id = 10;',
+          sql: 'SELECT id FROM pedidos ORDER BY id;',
+          caption: 'O pedido com id 10 não aparece mais na lista depois do DELETE.',
+        },
+        exercises: [
+          {
+            id: 'u5l3e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt: 'Remova o pedido com id 5.',
+            referenceSql: 'DELETE FROM pedidos WHERE id = 5;',
+            verifyQuery: 'SELECT id FROM pedidos ORDER BY id;',
+            hint: 'DELETE FROM tabela WHERE condicao;',
+            explanation:
+              'DELETE FROM pedidos WHERE id = 5; remove apenas a linha com id 5. Sem o WHERE, todos os pedidos seriam apagados.',
+          },
+          {
+            id: 'u5l3e2',
+            type: 'fill_blank',
+            template: 'DELETE ___ pedidos WHERE id = 7;',
+            correctAnswers: ['FROM'],
+            hint: 'Mesma palavra usada no SELECT para indicar a tabela.',
+            explanation: 'FROM indica de qual tabela a linha será removida — aqui, o efeito é apagar dados em vez de apenas lê-los.',
+          },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'u6',
+    number: 6,
+    title: 'Criando Tabelas',
+    description: 'CREATE TABLE, tipos de dados básicos, PRIMARY KEY, NOT NULL e UNIQUE.',
+    lessons: [
+      {
+        id: 'u6l1',
+        title: 'CREATE TABLE e tipos de dados básicos',
+        intro:
+          'CREATE TABLE nome (coluna1 tipo1, coluna2 tipo2, ...); cria uma tabela nova. Tipos comuns: INTEGER (números inteiros), VARCHAR(n) (texto com limite de n caracteres), TEXT (texto sem limite), BOOLEAN (verdadeiro/falso) e DATE (datas).',
+        example: {
+          setupSql: 'CREATE TABLE fornecedores (id INTEGER, nome VARCHAR(100), ativo BOOLEAN);',
+          sql: "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'fornecedores' ORDER BY ordinal_position;",
+          caption: 'information_schema.columns é uma tabela do próprio PostgreSQL que mostra a estrutura que acabamos de criar.',
+        },
+        exercises: [
+          {
+            id: 'u6l1e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt: 'Crie uma tabela chamada funcionarios com as colunas: id (INTEGER), nome (VARCHAR(100)), ativo (BOOLEAN).',
+            referenceSql: 'CREATE TABLE funcionarios (id INTEGER, nome VARCHAR(100), ativo BOOLEAN);',
+            verifyQuery:
+              "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'funcionarios' ORDER BY ordinal_position;",
+            hint: 'CREATE TABLE nome (coluna1 tipo1, coluna2 tipo2, coluna3 tipo3);',
+            explanation:
+              'CREATE TABLE define o nome da tabela e, entre parênteses, cada coluna seguida do seu tipo de dado, separadas por vírgula.',
+          },
+          {
+            id: 'u6l1e2',
+            type: 'fill_blank',
+            template: '___ TABLE categorias (id INTEGER, nome VARCHAR(50));',
+            correctAnswers: ['CREATE'],
+            hint: 'Palavra que cria algo novo no banco de dados.',
+            explanation: 'CREATE TABLE é o comando que cria uma tabela nova no banco de dados.',
+          },
+        ],
+      },
+      {
+        id: 'u6l2',
+        title: 'PRIMARY KEY e NOT NULL',
+        intro:
+          'PRIMARY KEY marca a coluna que identifica cada linha de forma única — não pode repetir e não pode ser nula. NOT NULL, usado sozinho em outra coluna, só exige que ela sempre tenha algum valor preenchido.',
+        example: {
+          setupSql: 'CREATE TABLE marcas (id INTEGER PRIMARY KEY, nome VARCHAR(100) NOT NULL);',
+          sql: "SELECT column_name, is_nullable FROM information_schema.columns WHERE table_name = 'marcas' ORDER BY ordinal_position;",
+          caption: 'is_nullable mostra NO para a coluna nome, porque ela tem NOT NULL.',
+        },
+        exercises: [
+          {
+            id: 'u6l2e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt:
+              'Crie uma tabela chamada categorias_produto com: id (INTEGER, chave primária) e nome (VARCHAR(50), que não pode ficar vazio).',
+            referenceSql: 'CREATE TABLE categorias_produto (id INTEGER PRIMARY KEY, nome VARCHAR(50) NOT NULL);',
+            verifyQuery:
+              "SELECT column_name, is_nullable FROM information_schema.columns WHERE table_name = 'categorias_produto' ORDER BY ordinal_position;",
+            hint: 'PRIMARY KEY logo depois do tipo da coluna id; NOT NULL logo depois do tipo da coluna nome.',
+            explanation:
+              'PRIMARY KEY identifica cada linha de forma única (e por isso já não aceita NULL). NOT NULL, à parte, exige que a coluna sempre tenha um valor preenchido.',
+          },
+          {
+            id: 'u6l2e2',
+            type: 'find_error',
+            buggyQuery: 'CREATE TABLE marcas (id INTEGER PRIMARY, nome VARCHAR(100));',
+            options: [
+              { id: 'a', text: 'PRIMARY está incompleto — o correto é PRIMARY KEY' },
+              { id: 'b', text: 'Falta o NOT NULL' },
+              { id: 'c', text: 'VARCHAR deveria ser TEXT' },
+              { id: 'd', text: 'Falta a palavra CREATE' },
+            ],
+            correctOptionId: 'a',
+            hint: 'A restrição de chave primária se escreve com duas palavras.',
+            explanation: 'A restrição de chave primária sempre se escreve com as duas palavras juntas: PRIMARY KEY.',
+          },
+        ],
+      },
+      {
+        id: 'u6l3',
+        title: 'UNIQUE e revisão de CREATE TABLE',
+        intro:
+          'UNIQUE garante que não existam dois valores iguais naquela coluna entre as linhas da tabela. É diferente de PRIMARY KEY: uma tabela só pode ter uma PRIMARY KEY, mas pode ter várias colunas UNIQUE.',
+        example: {
+          setupSql: 'CREATE TABLE cupons (id INTEGER PRIMARY KEY, codigo VARCHAR(20) UNIQUE, desconto NUMERIC(5,2));',
+          sql: "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'cupons' ORDER BY ordinal_position;",
+          caption: 'A restrição UNIQUE já está ativa: tentar inserir dois cupons com o mesmo código daria erro.',
+        },
+        exercises: [
+          {
+            id: 'u6l3e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt:
+              'Crie uma tabela chamada avaliacoes com: id (INTEGER, chave primária), email_cliente (VARCHAR(100), que não pode se repetir) e nota (INTEGER).',
+            referenceSql: 'CREATE TABLE avaliacoes (id INTEGER PRIMARY KEY, email_cliente VARCHAR(100) UNIQUE, nota INTEGER);',
+            verifyQuery:
+              "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'avaliacoes' ORDER BY ordinal_position;",
+            hint: 'UNIQUE vai logo depois do tipo da coluna email_cliente.',
+            explanation:
+              'UNIQUE impede que dois registros tenham o mesmo valor naquela coluna — diferente de PRIMARY KEY, uma tabela pode ter várias colunas UNIQUE ao mesmo tempo.',
+          },
+          {
+            id: 'u6l3e2',
+            type: 'fill_blank',
+            template: 'CREATE TABLE produtos_teste (id INTEGER PRIMARY KEY, codigo VARCHAR(20) ___);',
+            correctAnswers: ['UNIQUE'],
+            hint: 'Palavra que impede valores repetidos numa coluna.',
+            explanation: 'UNIQUE garante que não existam dois valores iguais nessa coluna entre as linhas da tabela.',
+          },
+        ],
+      },
+    ],
+  },
+
+  {
+    id: 'u7',
+    number: 7,
+    title: 'Avaliação Final',
+    description: 'Revisão geral combinando filtros, ordenação, manipulação e criação de tabelas.',
+    lessons: [
+      {
+        id: 'u7l1',
+        title: 'Revisão: filtros e ordenação',
+        intro:
+          'Antes do desafio final, vamos combinar o que você aprendeu nas Unidades 3 e 4: filtrar com WHERE e múltiplas condições, e organizar o resultado com ORDER BY.',
+        example: {
+          sql: "SELECT nome, preco FROM produtos WHERE categoria = 'Eletronicos' ORDER BY preco DESC;",
+          caption: 'WHERE filtra, ORDER BY organiza — os dois trabalhando juntos.',
+        },
+        exercises: [
+          {
+            id: 'u7l1e1',
+            type: 'write_sql',
+            prompt: 'Mostre nome e idade dos clientes de Manaus, ordenados por idade do mais novo para o mais velho.',
+            referenceSql: "SELECT nome, idade FROM clientes WHERE cidade = 'Manaus' ORDER BY idade ASC;",
+            hint: 'WHERE cidade = ... combinado com ORDER BY idade ASC.',
+            explanation:
+              "SELECT nome, idade FROM clientes WHERE cidade = 'Manaus' ORDER BY idade ASC; filtra só os clientes de Manaus e depois ordena pelo campo idade, do menor para o maior.",
+          },
+          {
+            id: 'u7l1e2',
+            type: 'find_error',
+            buggyQuery: 'SELECT nome FROM clientes WHERE idade BETWEEN 20 30;',
+            options: [
+              { id: 'a', text: 'Falta a palavra AND entre 20 e 30' },
+              { id: 'b', text: 'BETWEEN não existe em SQL' },
+              { id: 'c', text: 'Falta ORDER BY' },
+              { id: 'd', text: 'idade deveria estar entre aspas' },
+            ],
+            correctOptionId: 'a',
+            hint: 'Reveja a sintaxe de BETWEEN da Unidade 3.',
+            explanation: 'A sintaxe correta é BETWEEN valor1 AND valor2 — os dois limites são ligados pela palavra AND.',
+          },
+        ],
+      },
+      {
+        id: 'u7l2',
+        title: 'Revisão: manipulação e criação',
+        intro: 'Agora revisamos INSERT, UPDATE e CREATE TABLE das Unidades 5 e 6, já misturados num cenário só.',
+        example: {
+          sql: 'SELECT * FROM produtos WHERE estoque = 0;',
+          caption: 'Produtos zerados no estoque — útil pra decidir o que repor.',
+        },
+        exercises: [
+          {
+            id: 'u7l2e1',
+            type: 'write_sql',
+            mutates: true,
+            prompt:
+              "Insira um novo produto: id 11, nome 'Capa para Notebook', categoria 'Acessorios', preco 69.90, estoque 15.",
+            referenceSql:
+              "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (11, 'Capa para Notebook', 'Acessorios', 69.90, 15);",
+            verifyQuery: 'SELECT id, nome, categoria, preco, estoque FROM produtos WHERE id = 11;',
+            hint: 'INSERT INTO produtos (colunas) VALUES (valores);',
+            explanation: 'Mesmo padrão da Unidade 5: colunas entre parênteses, valores em VALUES, na mesma ordem.',
+          },
+          {
+            id: 'u7l2e2',
+            type: 'fill_blank',
+            template: 'UPDATE produtos ___ estoque = estoque + 5 WHERE id = 1;',
+            correctAnswers: ['SET'],
+            hint: 'Palavra que introduz a mudança de valor no UPDATE.',
+            explanation:
+              'SET define o novo valor da coluna. Aqui, estoque = estoque + 5 soma 5 ao valor que já existia — um jeito comum de repor estoque.',
+          },
+        ],
+      },
+      {
+        id: 'u7l3',
+        title: 'Desafio final combinando tudo',
+        intro:
+          'Último passo da trilha iniciante: combine filtro, ordenação e limite numa consulta só, do jeito que você faria numa situação real.',
+        example: {
+          sql: 'SELECT DISTINCT cidade FROM clientes ORDER BY cidade;',
+          caption: 'DISTINCT, ORDER BY e tudo que você aprendeu, trabalhando junto.',
+        },
+        exercises: [
+          {
+            id: 'u7l3e1',
+            type: 'write_sql',
+            prompt:
+              'Mostre nome e preço dos produtos com preço entre 50 e 300, ordenados do mais barato para o mais caro, trazendo só os 3 primeiros.',
+            referenceSql: 'SELECT nome, preco FROM produtos WHERE preco BETWEEN 50 AND 300 ORDER BY preco ASC LIMIT 3;',
+            hint: 'WHERE preco BETWEEN ... AND ... + ORDER BY preco ASC + LIMIT 3.',
+            explanation:
+              'A consulta combina BETWEEN pro filtro de faixa de preço, ORDER BY ASC pra ordem crescente e LIMIT 3 pra cortar o resultado nos 3 primeiros.',
+          },
+          {
+            id: 'u7l3e2',
+            type: 'write_sql',
+            prompt: 'Mostre as cidades distintas dos clientes com mais de 25 anos.',
+            referenceSql: 'SELECT DISTINCT cidade FROM clientes WHERE idade > 25;',
+            hint: 'DISTINCT cidade + WHERE idade > 25.',
+            explanation: 'DISTINCT remove cidades repetidas, e o WHERE já filtra só os clientes com mais de 25 anos antes disso.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getAllLessonsFlat() {

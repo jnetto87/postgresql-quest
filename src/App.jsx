@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import Trilha from './components/Trilha.jsx';
+import Praticar from './components/Praticar.jsx';
+import Estatisticas from './components/Estatisticas.jsx';
+import NavTabs from './components/NavTabs.jsx';
 import LessonView from './components/LessonView.jsx';
 import XPBar from './components/XPBar.jsx';
 import { useProgress } from './hooks/useProgress.js';
 
 export default function App() {
   const { progress, loading, completeExercise, completeLesson } = useProgress();
+  const [tab, setTab] = useState('aprender'); // 'aprender' | 'praticar' | 'estatisticas'
   const [selection, setSelection] = useState(null); // { unit, lesson } | null
 
   if (loading || !progress) {
@@ -20,6 +24,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <XPBar xp={progress.xp} />
+      {!selection && <NavTabs active={tab} onChange={setTab} />}
       <main className="app-main">
         {selection ? (
           <LessonView
@@ -29,8 +34,12 @@ export default function App() {
             onComplete={completeLesson}
             completeExercise={completeExercise}
           />
-        ) : (
+        ) : tab === 'aprender' ? (
           <Trilha progress={progress} onSelectLesson={(unit, lesson) => setSelection({ unit, lesson })} />
+        ) : tab === 'praticar' ? (
+          <Praticar progress={progress} onSelectLesson={(unit, lesson) => setSelection({ unit, lesson })} />
+        ) : (
+          <Estatisticas progress={progress} />
         )}
       </main>
     </div>
