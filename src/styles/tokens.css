@@ -1,0 +1,33 @@
+/*
+  IDENTIDADE VISUAL FIXA — PostgreSQL Quest
+  ==========================================
+  Esse arquivo é a ÚNICA fonte da aparência do app (cores, raios de
+  borda, sombra, fonte). Features novas NÃO devem definir cor nova
+  aqui dentro de componente nenhum — sempre reaproveitam essas
+  variáveis (var(--accent), var(--bg-card), etc).
+
+  Só mexe neste arquivo quando for uma decisão CONSCIENTE de redesign
+  (trocar a paleta inteira, por exemplo). Adicionar uma função nova
+  (ex: sequência diária, conquistas) nunca deveria exigir editar isto.
+*/
+
+:root {
+  --bg: #0f1420;
+  --bg-elevated: #161d2e;
+  --bg-card: #1b2338;
+  --border: #2a3450;
+  --text: #e8ecf5;
+  --text-dim: #9aa4bd;
+  --text-faint: #6b7596;
+  --accent: #4fd1a5;
+  --accent-dark: #2fa884;
+  --accent-soft: rgba(79, 209, 165, 0.14);
+  --amber: #f0b858;
+  --red: #f0675f;
+  --blue: #5b9df0;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+}

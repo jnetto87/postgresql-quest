@@ -41,13 +41,21 @@ Unidades 5-7 (INSERT/UPDATE/DELETE, CREATE TABLE, avaliação final), as áreas 
 
 ## Estrutura
 
+Ver `ARQUITETURA.md` pra entender o padrão usado (cabeçalho e rodapé como
+módulos plugáveis, identidade visual separada em um arquivo só) e receitas
+prontas pra adicionar coisas novas sem precisar mexer em meia dúzia de
+arquivos.
+
 ```
 src/
-  database/      # PGlite: schema, seed, execução e o validador semântico de resultados
-  curriculum/    # Unidades, lições e exercícios (dados puros, fácil de expandir)
-  progress/      # Persistência em IndexedDB (idb) + XP
-  hooks/         # useProgress — conecta o store ao React
-  components/    # Trilha, LessonView, exercícios, editor SQL, tabela de resultados
+  styles/tokens.css   # Identidade visual fixa (cores, raios, fonte)
+  layout/             # Cabeçalho e rodapé, cada um com seus módulos plugáveis
+  database/           # PGlite: schema, seed, execução e o validador semântico de resultados
+  curriculum/         # Unidades, lições e exercícios (dados puros, fácil de expandir)
+  progress/           # Persistência em IndexedDB (idb) + XP
+  sync/               # Sincronização via Supabase (PIN, pull/push)
+  hooks/              # useProgress — conecta tudo isso ao React
+  components/         # Telas (Trilha, Praticar, Estatisticas, LessonView) e widgets (editor SQL, tabela de resultados)
 ```
 
 ## Expandindo

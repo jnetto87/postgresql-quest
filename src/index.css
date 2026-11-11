@@ -1,23 +1,12 @@
-:root {
-  --bg: #0f1420;
-  --bg-elevated: #161d2e;
-  --bg-card: #1b2338;
-  --border: #2a3450;
-  --text: #e8ecf5;
-  --text-dim: #9aa4bd;
-  --text-faint: #6b7596;
-  --accent: #4fd1a5;
-  --accent-dark: #2fa884;
-  --accent-soft: rgba(79, 209, 165, 0.14);
-  --amber: #f0b858;
-  --red: #f0675f;
-  --blue: #5b9df0;
-  --radius-lg: 18px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
-}
+/*
+  index.css = estilos de COMPONENTES (não de identidade visual).
+  As cores/raios/fontes vêm de src/styles/tokens.css, importado antes
+  deste arquivo em main.jsx. Nunca declare uma cor nova aqui direto —
+  use as variáveis var(--...) já definidas em tokens.css.
+
+  Header e FooterNav têm CSS próprio (src/layout/header/Header.css e
+  src/layout/footer/FooterNav.css) — não duplicados aqui.
+*/
 
 * {
   box-sizing: border-box;
@@ -49,61 +38,8 @@ pre,
   flex-direction: column;
 }
 
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
-  background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border);
-}
-
-.app-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.2px;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.sync-icon-btn {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--text-dim);
-  border-radius: 999px;
-  width: 34px;
-  height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.sync-icon-btn:hover {
-  color: var(--text);
-}
-
-.xp-badge {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 14px;
-}
+/* .app-header, .app-brand, .header-tools, .sync-icon-btn, .xp-badge
+   moram em src/layout/header/Header.css */
 
 .app-main {
   flex: 1;
@@ -597,36 +533,7 @@ pre,
   }
 }
 
-/* --- Nav tabs --- */
-
-.nav-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 10px 16px 0;
-  max-width: 720px;
-  margin: 0 auto;
-  width: 100%;
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-tab {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  color: var(--text-faint);
-  padding: 10px 14px;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-}
-
-.nav-tab-active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
+/* .footer-nav / .footer-tab moram em src/layout/footer/FooterNav.css */
 
 /* --- Praticar --- */
 

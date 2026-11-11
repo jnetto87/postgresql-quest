@@ -1,4 +1,5 @@
 import { openDB } from 'idb';
+import { computeStreakUpdate } from './streak.js';
 
 const DB_NAME = 'postgresql-quest-progress';
 const STORE_NAME = 'state';
@@ -8,6 +9,8 @@ const DEFAULT_PROGRESS = {
   xp: 0,
   completedLessons: [], // array de lessonId
   completedExercises: {}, // { lessonId: [exerciseId, ...] }
+  streakCount: 0, // dias seguidos estudando — ver progress/streak.js
+  lastStudyDate: null, // 'YYYY-MM-DD' local — ver progress/streak.js
   updatedAt: 0, // timestamp (ms) da última alteração — usado pela sincronização
 };
 
@@ -58,6 +61,7 @@ export async function markExerciseComplete(lessonId, exerciseId) {
     progress.completedExercises[lessonId] = [...done, exerciseId];
     progress.xp += XP_PER_EXERCISE;
   }
+  Object.assign(progress, computeStreakUpdate(progress));
   return saveProgress(progress);
 }
 

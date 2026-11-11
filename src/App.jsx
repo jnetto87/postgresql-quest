@@ -1,16 +1,20 @@
+// RAIZ DO APP.
+// Esse arquivo só faz 3 coisas: busca o estado (useProgress), decide
+// se mostra uma lição ou uma aba do rodapé, e monta a casca visual
+// (Header + conteúdo + FooterNav). Lógica de cabeçalho/rodapé mora em
+// src/layout/ — veja os comentários lá pra adicionar algo novo.
+
 import { useState } from 'react';
-import Trilha from './components/Trilha.jsx';
-import Praticar from './components/Praticar.jsx';
-import Estatisticas from './components/Estatisticas.jsx';
-import NavTabs from './components/NavTabs.jsx';
+import Header from './layout/header/Header.jsx';
+import FooterNav from './layout/footer/FooterNav.jsx';
+import { FOOTER_TABS } from './layout/footer/tabs/index.js';
 import LessonView from './components/LessonView.jsx';
-import XPBar from './components/XPBar.jsx';
 import SyncPanel from './components/SyncPanel.jsx';
 import { useProgress } from './hooks/useProgress.js';
 
 export default function App() {
   const { progress, loading, completeExercise, completeLesson, syncStatus, linkPin } = useProgress();
-  const [tab, setTab] = useState('aprender'); // 'aprender' | 'praticar' | 'estatisticas'
+  const [activeTabId, setActiveTabId] = useState(FOOTER_TABS[0].id);
   const [selection, setSelection] = useState(null); // { unit, lesson } | null
   const [syncOpen, setSyncOpen] = useState(false);
 
@@ -23,10 +27,14 @@ export default function App() {
     );
   }
 
+  const appState = { progress, syncStatus };
+  const actions = { onOpenSync: () => setSyncOpen(true) };
+  const ActiveTab = FOOTER_TABS.find((t) => t.id === activeTabId) || FOOTER_TABS[0];
+
   return (
     <div className="app-shell">
-      <XPBar xp={progress.xp} syncStatus={syncStatus} onOpenSync={() => setSyncOpen(true)} />
-      {!selection && <NavTabs active={tab} onChange={setTab} />}
+      <Header appState={appState} actions={actions} />
+
       <main className="app-main">
         {selection ? (
           <LessonView
@@ -36,14 +44,12 @@ export default function App() {
             onComplete={completeLesson}
             completeExercise={completeExercise}
           />
-        ) : tab === 'aprender' ? (
-          <Trilha progress={progress} onSelectLesson={(unit, lesson) => setSelection({ unit, lesson })} />
-        ) : tab === 'praticar' ? (
-          <Praticar progress={progress} onSelectLesson={(unit, lesson) => setSelection({ unit, lesson })} />
         ) : (
-          <Estatisticas progress={progress} />
+          <ActiveTab.Screen progress={progress} onSelectLesson={(unit, lesson) => setSelection({ unit, lesson })} />
         )}
       </main>
+
+      {!selection && <FooterNav activeId={activeTabId} onChange={setActiveTabId} />}
 
       <SyncPanel open={syncOpen} onClose={() => setSyncOpen(false)} syncStatus={syncStatus} linkPin={linkPin} />
     </div>
