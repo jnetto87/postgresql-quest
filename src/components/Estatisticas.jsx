@@ -1,5 +1,6 @@
 import { Zap, BookOpenCheck, ListChecks, Layers } from 'lucide-react';
 import { UNITS, getAllLessonsFlat } from '../curriculum/units.js';
+import './Estatisticas.css';
 
 export default function Estatisticas({ progress }) {
   const flat = getAllLessonsFlat();

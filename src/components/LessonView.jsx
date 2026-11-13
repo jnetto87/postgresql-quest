@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './LessonView.css';
 import { ArrowLeft, ArrowRight, PartyPopper } from 'lucide-react';
 import ResultsTable from './ResultsTable.jsx';
 import WriteSqlExercise from './exercises/WriteSqlExercise.jsx';

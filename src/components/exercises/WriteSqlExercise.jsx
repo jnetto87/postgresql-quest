@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './Exercise.css';
 import { CheckCircle2, XCircle, Lightbulb, Play } from 'lucide-react';
 import SqlEditor from '../SqlEditor.jsx';
 import ResultsTable from '../ResultsTable.jsx';

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Cloud, CloudOff, X, Loader2, Check } from 'lucide-react';
+import './SyncPanel.css';
 import { getSavedPin, savePin, clearPin, isCloudConfigured } from '../sync/cloudSync.js';
 
 export default function SyncPanel({ open, onClose, syncStatus, linkPin }) {

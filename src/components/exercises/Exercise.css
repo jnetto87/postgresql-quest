@@ -1,0 +1,228 @@
+/* Estilos compartilhados pelos 3 tipos de exercício
+   (WriteSqlExercise, FillBlankExercise, FindErrorExercise). */
+
+.exercise-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.exercise-type-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  background: rgba(91, 157, 240, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.exercise-prompt {
+  font-size: 15.5px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.sql-editor {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.sql-editor:focus {
+  outline: none;
+  border-color: var(--accent-dark);
+}
+
+.exercise-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hint-box {
+  background: rgba(240, 184, 88, 0.1);
+  border: 1px solid rgba(240, 184, 88, 0.3);
+  color: var(--amber);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+
+.results-table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.results-table th,
+.results-table td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.results-table th {
+  background: var(--bg-elevated);
+  color: var(--text-dim);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.null-cell {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.results-error {
+  background: rgba(240, 103, 95, 0.1);
+  border: 1px solid rgba(240, 103, 95, 0.35);
+  color: var(--red);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  margin: 10px 0;
+  font-family: monospace;
+}
+
+.results-empty {
+  color: var(--text-faint);
+  font-size: 13px;
+  padding: 10px 4px;
+}
+
+.feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.feedback svg {
+  margin-bottom: 2px;
+}
+
+.feedback-correct {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.feedback-incorrect {
+  background: rgba(240, 103, 95, 0.1);
+  color: var(--red);
+}
+
+.explanation {
+  color: var(--text-dim);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+.fill-blank-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--amber);
+}
+
+.blank-input {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-dark);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 4px 10px;
+  font-family: monospace;
+  width: 120px;
+  text-align: center;
+}
+
+.blank-input:focus {
+  outline: none;
+}
+
+.buggy-query {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  color: var(--red);
+  font-size: 14px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.option-btn {
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--accent-dark);
+}
+
+.option-correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.option-wrong {
+  border-color: var(--red);
+  background: rgba(240, 103, 95, 0.1);
+  color: var(--red);
+}
+
+@media (min-width: 640px) {
+  .exercise-actions {
+    flex-wrap: nowrap;
+  }
+}

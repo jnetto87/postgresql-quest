@@ -1,5 +1,6 @@
 import { CheckCircle2, Lock, PlayCircle } from 'lucide-react';
 import { UNITS, getAllLessonsFlat } from '../curriculum/units.js';
+import './Trilha.css';
 
 export default function Trilha({ progress, onSelectLesson }) {
   const flat = getAllLessonsFlat();

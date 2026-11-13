@@ -1,0 +1,96 @@
+/* Estilos exclusivos da tela de lição (introdução, exemplo, finalização). */
+
+.lesson-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.lesson-progress-track {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-card);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lesson-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.unit-tag {
+  color: var(--text-faint);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.lesson-intro h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+.lesson-intro-text {
+  color: var(--text-dim);
+  line-height: 1.65;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.example-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.example-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.example-sql {
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--amber);
+  font-size: 14px;
+  overflow-x: auto;
+  margin: 0 0 10px;
+}
+
+.example-caption {
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.exercise-counter {
+  color: var(--text-faint);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.lesson-done {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--accent);
+}
+
+.lesson-done h2 {
+  color: var(--text);
+  margin: 16px 0 8px;
+}
+
+.lesson-done p {
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}

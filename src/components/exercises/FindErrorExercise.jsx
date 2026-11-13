@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './Exercise.css';
 import { CheckCircle2, XCircle, Lightbulb } from 'lucide-react';
 
 export default function FindErrorExercise({ exercise, onCorrect }) {

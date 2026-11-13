@@ -1,5 +1,6 @@
 import { RotateCcw, Lock } from 'lucide-react';
 import { UNITS, getAllLessonsFlat } from '../curriculum/units.js';
+import './Trilha.css';
 
 export default function Praticar({ progress, onSelectLesson }) {
   const flat = getAllLessonsFlat();
