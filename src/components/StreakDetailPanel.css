@@ -1,0 +1,99 @@
+/* Estilos exclusivos do painel de sequência. */
+
+.streak-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.6);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 70px 16px;
+  z-index: 50;
+}
+
+.streak-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.streak-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.streak-panel-header h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.streak-count-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--amber);
+  margin-bottom: 20px;
+}
+
+.streak-count-number {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.streak-count-label {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.streak-week-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.streak-day-weekday {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+}
+
+.streak-day-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber);
+}
+
+.streak-day-done .streak-day-circle {
+  background: rgba(240, 184, 88, 0.14);
+  border-color: var(--amber);
+}
+
+.streak-message {
+  color: var(--text-dim);
+  font-size: 13.5px;
+  text-align: center;
+  line-height: 1.5;
+  margin: 0;
+}

@@ -1,18 +1,17 @@
 // FERRAMENTA DE CABEÇALHO: sequência diária de estudos.
-// Mesmo padrão de XpTool.jsx — lê appState.progress e desenha o badge.
-// A lógica de "contou ou quebrou a sequência" mora em src/progress/streak.js,
-// não aqui — este arquivo só exibe o número já calculado.
+// Clicar abre o StreakDetailPanel (controlado via actions.onOpenStreak).
+// Mesmo padrão de XpTool.jsx — veja o comentário lá pra criar uma nova.
 
 import { Flame } from 'lucide-react';
 
-export default function StreakTool({ appState }) {
+export default function StreakTool({ appState, actions }) {
   const days = appState.progress.streakCount || 0;
   if (days === 0) return null; // nada a comemorar ainda no dia 0
 
   return (
-    <div className="streak-badge">
+    <button className="streak-badge" onClick={actions.onOpenStreak}>
       <Flame size={16} />
       <span>{days}</span>
-    </div>
+    </button>
   );
 }

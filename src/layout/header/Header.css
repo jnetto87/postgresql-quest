@@ -45,26 +45,26 @@
   color: var(--text);
 }
 
-.streak-badge {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(240, 184, 88, 0.14);
-  color: var(--amber);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
+.streak-badge,
 .xp-badge {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: var(--accent-soft);
-  color: var(--accent);
   padding: 6px 12px;
   border-radius: 999px;
   font-weight: 700;
   font-size: 14px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.streak-badge {
+  background: rgba(240, 184, 88, 0.14);
+  color: var(--amber);
+}
+
+.xp-badge {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
