@@ -3,12 +3,18 @@ import './Exercise.css';
 import { CheckCircle2, XCircle, Lightbulb, Play } from 'lucide-react';
 import SqlEditor from '../SqlEditor.jsx';
 import ResultsTable from '../ResultsTable.jsx';
-import { runStudentQuery, runReferenceQuery, resetDemoData } from '../../database/db.js';
+import { runStudentQuery, runReferenceQuery, resetDemoData, runSetupSql } from '../../database/db.js';
 import { compareResults } from '../../database/validator.js';
 
 // Exercícios que alteram dados (INSERT/UPDATE/DELETE/CREATE TABLE) têm
 // exercise.mutates = true e exercise.verifyQuery: comparamos o ESTADO
 // resultante (via verifyQuery) em vez do retorno direto do comando.
+//
+// Exercícios que devem ser RECUSADOS pelo banco (violar uma FOREIGN KEY,
+// rodar sem permissão) têm exercise.expectFailure = true e
+// exercise.expectedErrorPattern (uma RegExp): o exercício só é considerado
+// certo se a consulta do aluno falhar E o erro real do Postgres bater com
+// esse padrão — não basta falhar por qualquer motivo.
 export default function WriteSqlExercise({ exercise, onCorrect }) {
   const [sql, setSql] = useState('');
   const [result, setResult] = useState(null); // { columns, rows, error }
@@ -21,8 +27,33 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
     if (!sql.trim()) return;
     setChecking(true);
 
+    if (exercise.expectFailure) {
+      await resetDemoData();
+      if (exercise.setupSql) await runSetupSql(exercise.setupSql);
+      const studentExec = await runStudentQuery(sql);
+      await resetDemoData(); // sempre limpa, dê certo ou errado
+
+      if (studentExec.ok) {
+        setResult(studentExec);
+        setStatus('incorrect');
+        setFeedback('Essa consulta deveria ter sido RECUSADA pelo banco, mas ela rodou sem erro. Revise o que deveria impedir isso.');
+      } else if (exercise.expectedErrorPattern.test(studentExec.error)) {
+        setResult(studentExec);
+        setStatus('correct');
+        setFeedback('Recusado pelo banco, exatamente como esperado!');
+        onCorrect();
+      } else {
+        setResult(studentExec);
+        setStatus('incorrect');
+        setFeedback(`Deu erro, mas não pelo motivo esperado: "${studentExec.error}". Revise sua consulta.`);
+      }
+      setChecking(false);
+      return;
+    }
+
     if (exercise.mutates) {
       await resetDemoData();
+      if (exercise.setupSql) await runSetupSql(exercise.setupSql); // ex: cria a tabela que o exercício vai ALTER
       const studentExec = await runStudentQuery(sql);
       if (!studentExec.ok) {
         setResult(studentExec);
@@ -35,6 +66,7 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
       setResult(studentState);
 
       await resetDemoData();
+      if (exercise.setupSql) await runSetupSql(exercise.setupSql);
       await runReferenceQuery(exercise.referenceSql);
       const referenceState = await runReferenceQuery(exercise.verifyQuery);
 
