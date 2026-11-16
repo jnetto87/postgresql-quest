@@ -1,6 +1,25 @@
 /* Estilos da lista de unidades/lições — usado por Trilha.jsx E Praticar.jsx
    (as duas telas mostram o mesmo tipo de lista visual). */
 
+.chapter-heading {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+.chapter-number {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chapter-heading h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+}
+
 .unit-block {
   margin-bottom: 36px;
 }

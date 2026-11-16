@@ -13,5 +13,8 @@ export const CHAPTER = {
   id: 'capitulo-1',
   number: 1,
   title: 'Fundamentos de PostgreSQL',
+  description:
+    'SELECT, WHERE, ORDER BY, INSERT/UPDATE/DELETE, CREATE TABLE, valores nulos, agregação e JOIN — a base pra ler e escrever qualquer consulta simples.',
+  topics: ['SELECT/WHERE', 'INSERT/UPDATE/DELETE', 'CREATE TABLE', 'Agregação', 'JOIN'],
   units,
 };

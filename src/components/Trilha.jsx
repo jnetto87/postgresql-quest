@@ -1,27 +1,32 @@
 import { CheckCircle2, Lock, PlayCircle } from 'lucide-react';
-import { UNITS, getAllLessonsFlat } from '../curriculum/units.js';
+import { getAllLessonsFlat } from '../curriculum/units.js';
 import './Trilha.css';
 
-export default function Trilha({ progress, onSelectLesson }) {
-  const flat = getAllLessonsFlat();
+// Mostra UM capítulo por vez (o selecionado no seletor de capítulo do
+// cabeçalho) — o bloqueio sequencial continua global entre capítulos,
+// só a exibição é filtrada.
+export default function Trilha({ progress, onSelectLesson, chapter }) {
+  const flat = getAllLessonsFlat(); // ordem global, cruzando todos os capítulos
   const completed = new Set(progress.completedLessons);
+  const flatIndexByLessonId = new Map(flat.map((entry, i) => [entry.lesson.id, i]));
 
-  function lessonStatus(lessonId, flatIndex) {
+  function lessonStatus(lessonId) {
     if (completed.has(lessonId)) return 'done';
+    const flatIndex = flatIndexByLessonId.get(lessonId);
     if (flatIndex === 0) return 'available';
     const prevLessonId = flat[flatIndex - 1].lesson.id;
     return completed.has(prevLessonId) ? 'available' : 'locked';
   }
 
-  let flatIndex = -1;
-
   return (
     <div className="trilha">
-      {UNITS.map((unit) => {
-        const unitLessons = unit.lessons.map((lesson) => {
-          flatIndex += 1;
-          return { lesson, status: lessonStatus(lesson.id, flatIndex) };
-        });
+      <div className="chapter-heading">
+        <span className="chapter-number">Capítulo {chapter.number}</span>
+        <h2>{chapter.title}</h2>
+      </div>
+
+      {chapter.units.map((unit) => {
+        const unitLessons = unit.lessons.map((lesson) => ({ lesson, status: lessonStatus(lesson.id) }));
         const doneCount = unitLessons.filter((l) => l.status === 'done').length;
 
         return (

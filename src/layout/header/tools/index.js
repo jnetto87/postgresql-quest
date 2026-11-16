@@ -10,5 +10,6 @@
 import XpTool from './XpTool.jsx';
 import SyncTool from './SyncTool.jsx';
 import StreakTool from './StreakTool.jsx';
+import ChapterSwitcherTool from './ChapterSwitcherTool.jsx';
 
-export const HEADER_TOOLS = [SyncTool, StreakTool, XpTool];
+export const HEADER_TOOLS = [ChapterSwitcherTool, SyncTool, StreakTool, XpTool];
