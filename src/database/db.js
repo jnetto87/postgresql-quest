@@ -38,19 +38,33 @@ export async function resetDemoData() {
 /**
  * Executa uma query arbitrária do estudante.
  * Retorna { ok, rows, columns, error }.
- * Comandos destrutivos (DROP/ALTER na estrutura) são bloqueados para
- * proteger os dados compartilhados entre exercícios.
+ * Comandos destrutivos (DROP/ALTER/TRUNCATE) são bloqueados SÓ quando
+ * miram as 3 tabelas compartilhadas (clientes, produtos, pedidos) —
+ * exercícios de ALTER TABLE/DROP TABLE em tabelas que o próprio
+ * exercício criou (fornecedores, produtos_antigos, etc.) continuam
+ * funcionando normalmente.
  */
-const BLOCKED_PATTERN = /\b(drop\s+table|drop\s+database|truncate|alter\s+table)\b/i;
+const PROTECTED_TABLES = ['clientes', 'produtos', 'pedidos'];
+const DESTRUCTIVE_RE = /\b(?:drop\s+table|truncate(?:\s+table)?|alter\s+table)\s+(?:if\s+exists\s+)?["']?(\w+)["']?/gi;
+
+function hasBlockedDestructiveStatement(sql) {
+  if (/\bdrop\s+database\b/i.test(sql)) return true;
+  let match;
+  DESTRUCTIVE_RE.lastIndex = 0;
+  while ((match = DESTRUCTIVE_RE.exec(sql)) !== null) {
+    if (PROTECTED_TABLES.includes(match[1].toLowerCase())) return true;
+  }
+  return false;
+}
 
 export async function runStudentQuery(sql) {
-  if (BLOCKED_PATTERN.test(sql)) {
+  if (hasBlockedDestructiveStatement(sql)) {
     return {
       ok: false,
       rows: [],
       columns: [],
       error:
-        'Esse comando altera a estrutura das tabelas compartilhadas e foi bloqueado neste exercício. Use apenas comandos de consulta ou manipulação de dados (SELECT, INSERT, UPDATE, DELETE).',
+        'Esse comando altera ou apaga uma das tabelas compartilhadas (clientes, produtos, pedidos) e foi bloqueado. Tabelas criadas pelo próprio exercício podem ser alteradas normalmente.',
     };
   }
   const db = await getDb();
@@ -60,6 +74,21 @@ export async function runStudentQuery(sql) {
     return { ok: true, rows: result.rows, columns, error: null };
   } catch (err) {
     return { ok: false, rows: [], columns: [], error: err.message };
+  }
+}
+
+/**
+ * Roda uma ou mais instruções de SETUP (usadas só no exemplo de uma
+ * lição, nunca pra exibir resultado) — aceita múltiplas instruções
+ * separadas por ponto e vírgula, ao contrário de runReferenceQuery.
+ */
+export async function runSetupSql(sql) {
+  const db = await getDb();
+  try {
+    await db.exec(sql);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
   }
 }
 
