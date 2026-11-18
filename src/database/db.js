@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import { SCHEMA_SQL, SEED_SQL } from './schema.js';
+import { SCHEMA_SQL, SEED_SQL, ROLE_CLEANUP_SQL } from './schema.js';
 
 let dbInstance = null;
 let readyPromise = null;
@@ -27,9 +27,16 @@ export function getDb() {
 /**
  * Reseta os dados de demonstração para o estado inicial.
  * Importante para impedir que um exercício destrua dados usados em outro.
+ *
+ * RESET ROLE vem sempre primeiro: exercícios de usuários/permissões
+ * usam SET ROLE pra testar como um usuário restrito, e sem voltar pro
+ * usuário admin antes de recriar as tabelas, esse próprio reset falharia
+ * ("must be owner of table") — travando todas as lições seguintes.
  */
 export async function resetDemoData() {
   const db = await getDb();
+  await db.exec('RESET ROLE;');
+  await db.exec(ROLE_CLEANUP_SQL);
   await db.exec(SCHEMA_SQL);
   await db.exec(SEED_SQL);
   return db;

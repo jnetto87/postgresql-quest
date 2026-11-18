@@ -66,3 +66,19 @@ INSERT INTO pedidos (id, cliente_id, produto_id, quantidade, data_pedido) VALUES
   (9, 7, 3, 1, '2024-05-05'),
   (10, 1, 8, 1, '2024-05-20');
 `;
+
+// Limpa qualquer usuário/role criado por exercícios das unidades de
+// permissão (Seção 2) — roles não resetam sozinhos como as tabelas
+// (DROP+CREATE), então sem isso o segundo CREATE ROLE de um usuário
+// com o mesmo nome falharia com "already exists". Seguro mesmo quando
+// não existe nenhum role custom (vira um no-op).
+export const ROLE_CLEANUP_SQL = `
+DO $$
+DECLARE r RECORD;
+BEGIN
+  FOR r IN SELECT rolname FROM pg_roles WHERE rolname NOT IN ('postgres') AND rolname NOT LIKE 'pg\\_%' LOOP
+    EXECUTE format('DROP OWNED BY %I', r.rolname);
+    EXECUTE format('DROP ROLE %I', r.rolname);
+  END LOOP;
+END $$;
+`;
