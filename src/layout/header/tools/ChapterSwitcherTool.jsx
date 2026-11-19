@@ -5,7 +5,7 @@ import { BookOpen } from 'lucide-react';
 
 export default function ChapterSwitcherTool({ actions }) {
   return (
-    <button className="chapter-switch-btn" onClick={actions.onOpenChapters} aria-label="Trocar de capítulo">
+    <button className="chapter-switch-btn" onClick={actions.onOpenChapters} aria-label="Trocar de seção">
       <BookOpen size={18} />
     </button>
   );

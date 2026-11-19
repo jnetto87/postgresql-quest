@@ -4,7 +4,7 @@
 export default {
   "id": "u10",
   "number": 10,
-  "title": "Avaliação Final do Capítulo 1",
+  "title": "Avaliação Final da Seção 1",
   "description": "Revisão geral combinando filtros, ordenação, manipulação e criação de tabelas.",
   "lessons": [
     {
@@ -113,7 +113,7 @@ export default {
     {
       "id": "u10l4",
       "title": "Revisão: nulos, agregação e combinação de tabelas",
-      "intro": "Fechando o capítulo de verdade: combine o que você aprendeu nas Unidades 7, 8 e 9 — NULL, funções de agregação com GROUP BY, e JOIN ligando as três tabelas.",
+      "intro": "Fechando a seção de verdade: combine o que você aprendeu nas Unidades 7, 8 e 9 — NULL, funções de agregação com GROUP BY, e JOIN ligando as três tabelas.",
       "example": {
         "sql": "SELECT c.cidade, COUNT(*) AS total_pedidos FROM pedidos pe INNER JOIN clientes c ON pe.cliente_id = c.id GROUP BY c.cidade;",
         "caption": "JOIN junta as tabelas, GROUP BY agrupa por cidade, e COUNT(*) soma quantos pedidos cada grupo tem."

@@ -21,7 +21,7 @@ export default function Trilha({ progress, onSelectLesson, chapter }) {
   return (
     <div className="trilha">
       <div className="chapter-heading">
-        <span className="chapter-number">Capítulo {chapter.number}</span>
+        <span className="chapter-number">Seção {chapter.number}</span>
         <h2>{chapter.title}</h2>
       </div>
 

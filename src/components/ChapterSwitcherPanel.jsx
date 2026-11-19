@@ -15,7 +15,7 @@ export default function ChapterSwitcherPanel({ open, onClose, progress, selected
     <div className="chapter-overlay" onClick={onClose}>
       <div className="chapter-panel" onClick={(e) => e.stopPropagation()}>
         <div className="chapter-panel-header">
-          <h3>Capítulos</h3>
+          <h3>Seções</h3>
           <button className="icon-btn" onClick={onClose}>
             <X size={18} />
           </button>
@@ -36,7 +36,7 @@ export default function ChapterSwitcherPanel({ open, onClose, progress, selected
                 }}
               >
                 <div className="chapter-card-top">
-                  <span className="chapter-card-number">Capítulo {chapter.number}</span>
+                  <span className="chapter-card-number">Seção {chapter.number}</span>
                   {isComplete && <CheckCircle2 size={18} className="chapter-card-check" />}
                 </div>
                 <h4 className="chapter-card-title">{chapter.title}</h4>

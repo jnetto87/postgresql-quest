@@ -10,7 +10,7 @@ export default {
       id: 'u13l1',
       title: 'DEFAULT: valor automático quando não informado',
       intro:
-        'DEFAULT valor, escrito na definição da coluna, faz o PostgreSQL preencher esse valor sozinho sempre que um INSERT não menciona aquela coluna. É diferente de COALESCE (que você viu no Capítulo 1): COALESCE troca um NULL já existente na hora da consulta, DEFAULT evita que o NULL exista desde o INSERT.',
+        'DEFAULT valor, escrito na definição da coluna, faz o PostgreSQL preencher esse valor sozinho sempre que um INSERT não menciona aquela coluna. É diferente de COALESCE (que você viu na Seção 1): COALESCE troca um NULL já existente na hora da consulta, DEFAULT evita que o NULL exista desde o INSERT.',
       example: {
         setupSql: "CREATE TABLE pedidos_status (id INTEGER PRIMARY KEY, status TEXT DEFAULT 'pendente'); INSERT INTO pedidos_status (id) VALUES (1);",
         sql: 'SELECT * FROM pedidos_status;',

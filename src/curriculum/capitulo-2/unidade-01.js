@@ -10,7 +10,7 @@ export default {
       id: 'u11l1',
       title: 'O que é uma chave estrangeira',
       intro:
-        'Desde o Capítulo 1, pedidos.cliente_id aponta pra um id da tabela clientes — mas até agora isso era só uma convenção, nada impedia inserir um pedido com um cliente_id que não existe. Uma FOREIGN KEY transforma essa convenção numa regra que o PostgreSQL passa a aplicar sozinho: REFERENCES tabela(coluna) diz a que linha aquela coluna precisa apontar.',
+        'Desde a Seção 1, pedidos.cliente_id aponta pra um id da tabela clientes — mas até agora isso era só uma convenção, nada impedia inserir um pedido com um cliente_id que não existe. Uma FOREIGN KEY transforma essa convenção numa regra que o PostgreSQL passa a aplicar sozinho: REFERENCES tabela(coluna) diz a que linha aquela coluna precisa apontar.',
       example: {
         setupSql: 'CREATE TABLE pedidos_teste (id INTEGER PRIMARY KEY, cliente_id INTEGER REFERENCES clientes(id));',
         sql: 'INSERT INTO pedidos_teste (id, cliente_id) VALUES (1, 9999);',
