@@ -1,5 +1,5 @@
 import { Zap, BookOpenCheck, ListChecks, Layers } from 'lucide-react';
-import { UNITS, getAllLessonsFlat } from '../curriculum/units.js';
+import { UNITS, CHAPTERS, getAllLessonsFlat } from '../curriculum/units.js';
 import './Estatisticas.css';
 
 export default function Estatisticas({ progress }) {
@@ -16,12 +16,7 @@ export default function Estatisticas({ progress }) {
     0
   );
 
-  const unitsStatus = UNITS.map((unit) => {
-    const done = unit.lessons.every((l) => progress.completedLessons.includes(l.id));
-    const started = unit.lessons.some((l) => progress.completedLessons.includes(l.id));
-    return { unit, done, started };
-  });
-  const unitsCompletedCount = unitsStatus.filter((u) => u.done).length;
+  const unitsCompletedCount = UNITS.filter((unit) => unit.lessons.every((l) => progress.completedLessons.includes(l.id))).length;
 
   const cards = [
     { icon: Zap, label: 'XP acumulado', value: progress.xp, color: 'var(--accent)' },
@@ -45,29 +40,51 @@ export default function Estatisticas({ progress }) {
       </div>
 
       <h3 className="section-subtitle">Progresso por unidade</h3>
-      <div className="unit-progress-list">
-        {unitsStatus.map(({ unit, done, started }) => {
-          const doneLessons = unit.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
-          return (
-            <div key={unit.id} className="unit-progress-row">
-              <div className="unit-progress-row-top">
-                <span>
-                  Unidade {unit.number} · {unit.title}
-                </span>
-                <span className={done ? 'badge-done' : started ? 'badge-progress' : 'badge-pending'}>
-                  {done ? 'Concluída' : started ? 'Em andamento' : 'Não iniciada'}
-                </span>
-              </div>
-              <div className="mini-progress-track">
-                <div
-                  className="mini-progress-fill"
-                  style={{ width: `${Math.round((doneLessons / unit.lessons.length) * 100)}%` }}
-                />
-              </div>
+
+      {/* Agrupado por seção, com um cabeçalho próprio antes de cada
+          bloco — sem isso, "Unidade 1" reaparecendo pra cada seção
+          nova fica confuso numa lista achatada. */}
+      {CHAPTERS.map((chapter) => {
+        const chapterDone = chapter.units.filter((u) => u.lessons.every((l) => progress.completedLessons.includes(l.id))).length;
+        return (
+          <div key={chapter.id} className="stats-chapter-group">
+            <div className="stats-chapter-heading">
+              <span className="stats-chapter-label">
+                Seção {chapter.number} · {chapter.title}
+              </span>
+              <span className="stats-chapter-count">
+                {chapterDone}/{chapter.units.length}
+              </span>
             </div>
-          );
-        })}
-      </div>
+
+            <div className="unit-progress-list">
+              {chapter.units.map((unit) => {
+                const done = unit.lessons.every((l) => progress.completedLessons.includes(l.id));
+                const started = unit.lessons.some((l) => progress.completedLessons.includes(l.id));
+                const doneLessons = unit.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
+                return (
+                  <div key={unit.id} className="unit-progress-row">
+                    <div className="unit-progress-row-top">
+                      <span>
+                        Unidade {unit.number}: {unit.title}
+                      </span>
+                      <span className={done ? 'badge-done' : started ? 'badge-progress' : 'badge-pending'}>
+                        {done ? 'Concluída' : started ? 'Em andamento' : 'Não iniciada'}
+                      </span>
+                    </div>
+                    <div className="mini-progress-track">
+                      <div
+                        className="mini-progress-fill"
+                        style={{ width: `${Math.round((doneLessons / unit.lessons.length) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

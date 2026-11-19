@@ -33,6 +33,33 @@
   margin-bottom: 12px;
 }
 
+.stats-chapter-group {
+  margin-bottom: 28px;
+}
+
+.stats-chapter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.stats-chapter-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+}
+
+.stats-chapter-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
 .unit-progress-list {
   display: flex;
   flex-direction: column;
