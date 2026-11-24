@@ -8,6 +8,7 @@
 
 import AprenderTab from './AprenderTab.jsx';
 import PraticarTab from './PraticarTab.jsx';
+import DescobrirTab from './DescobrirTab.jsx';
 import EstatisticasTab from './EstatisticasTab.jsx';
 
-export const FOOTER_TABS = [AprenderTab, PraticarTab, EstatisticasTab];
+export const FOOTER_TABS = [AprenderTab, PraticarTab, DescobrirTab, EstatisticasTab];
