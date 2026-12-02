@@ -5,7 +5,7 @@ export default {
   "id": "u4",
   "number": 4,
   "title": "Organizando Resultados",
-  "description": "ORDER BY, ASC, DESC, LIMIT, OFFSET e DISTINCT.",
+  "description": 'ORDER BY, ASC, DESC, LIMIT, OFFSET, DISTINCT e DISTINCT ON.',
   "lessons": [
     {
       "id": "u4l1",
@@ -107,6 +107,33 @@ export default {
           ],
           "hint": "Palavra que remove valores repetidos do resultado.",
           "explanation": "DISTINCT elimina linhas duplicadas do resultado, considerando as colunas selecionadas."
+        }
+      ]
+    },
+    {
+      "id": "u4l4",
+      "title": "DISTINCT ON: só a linha mais relevante de cada grupo",
+      "intro": "DISTINCT ON (coluna) é um recurso exclusivo do PostgreSQL — não existe em SQL padrão. Ele mostra só UMA linha por valor distinto da coluna indicada, escolhendo qual linha usando o ORDER BY logo em seguida. É a ferramenta certa pra perguntas como \"qual foi o pedido mais recente de cada cliente?\" sem precisar de uma window function.",
+      "example": {
+        "sql": "SELECT DISTINCT ON (cliente_id) cliente_id, id, data_pedido FROM pedidos ORDER BY cliente_id, data_pedido DESC;",
+        "caption": "Pra cada cliente_id diferente, só a linha com a data_pedido mais recente aparece — o ORDER BY decide qual linha \"vence\" dentro de cada grupo."
+      },
+      "exercises": [
+        {
+          "id": "u4l4e1",
+          "type": "write_sql",
+          "prompt": "Mostre o produto_id, o id do pedido e a quantidade do pedido mais recente de cada produto — ou seja, uma linha por produto_id, com a data_pedido mais recente.",
+          "referenceSql": "SELECT DISTINCT ON (produto_id) produto_id, id, quantidade FROM pedidos ORDER BY produto_id, data_pedido DESC;",
+          "hint": "DISTINCT ON (coluna) ... ORDER BY coluna, outra_coluna DESC",
+          "explanation": "DISTINCT ON (produto_id) garante uma linha só por produto_id; o ORDER BY (primeiro por produto_id, depois por data_pedido DESC) decide que a linha mantida é sempre a mais recente de cada grupo."
+        },
+        {
+          "id": "u4l4e2",
+          "type": "fill_blank",
+          "template": "SELECT ___ ON (cliente_id) * FROM pedidos ORDER BY cliente_id, data_pedido DESC;",
+          "correctAnswers": ["DISTINCT"],
+          "hint": "A mesma palavra do DISTINCT comum, só que seguida de ON (coluna).",
+          "explanation": "DISTINCT ON (coluna) é a sintaxe — sem o ON, DISTINCT sozinho compararia a linha inteira, não um grupo por coluna."
         }
       ]
     }

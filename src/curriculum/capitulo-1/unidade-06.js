@@ -5,7 +5,7 @@ export default {
   "id": "u6",
   "number": 6,
   "title": "Criando Tabelas",
-  "description": "CREATE TABLE, tipos de dados básicos, PRIMARY KEY, NOT NULL e UNIQUE.",
+  "description": "CREATE TABLE, tipos de dados básicos, PRIMARY KEY, NOT NULL, UNIQUE e GENERATED ALWAYS AS IDENTITY.",
   "lessons": [
     {
       "id": "u6l1",
@@ -116,6 +116,36 @@ export default {
           ],
           "hint": "Palavra que impede valores repetidos numa coluna.",
           "explanation": "UNIQUE garante que não existam dois valores iguais nessa coluna entre as linhas da tabela."
+        }
+      ]
+    },
+    {
+      "id": "u6l4",
+      "title": "Gerando IDs automaticamente (o jeito moderno)",
+      "intro": "Até agora você criou tabelas escolhendo cada id à mão nos INSERTs. GENERATED ALWAYS AS IDENTITY é a forma moderna (e parte do padrão SQL) de deixar o próprio Postgres gerar o id sozinho — por baixo, ele cria uma sequence, um contador independente que nunca volta atrás, nem com ROLLBACK (por isso ids podem ter \"buracos\", e isso é normal). É a sucessora do antigo SERIAL, que ainda funciona mas não é mais a recomendação atual. Aproveitando: você também vai notar exemplos usando TEXT no lugar de VARCHAR(100) daqui pra frente — hoje TEXT é a preferência mais comum pra texto sem tamanho fixo, já que não existe vantagem real de performance em ter um limite artificial; os dois continuam válidos, é só convenção.",
+      "example": {
+        "setupSql": "CREATE TABLE categorias_v2 (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, nome text NOT NULL);",
+        "sql": "SELECT column_name, data_type, is_identity FROM information_schema.columns WHERE table_name = 'categorias_v2' ORDER BY ordinal_position;",
+        "caption": "is_identity mostra YES pra coluna id — ela não precisa (e nem deveria) ser informada nos INSERTs."
+      },
+      "exercises": [
+        {
+          "id": "u6l4e1",
+          "type": "write_sql",
+          "mutates": true,
+          "prompt": "Crie uma tabela chamada marcas_produto com: id (chave primária com geração automática, no estilo moderno) e nome (TEXT, obrigatório).",
+          "referenceSql": "CREATE TABLE marcas_produto (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, nome text NOT NULL);",
+          "verifyQuery": "SELECT column_name, data_type, is_identity FROM information_schema.columns WHERE table_name = 'marcas_produto' ORDER BY ordinal_position;",
+          "hint": "id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+          "explanation": "GENERATED ALWAYS AS IDENTITY faz o Postgres gerar o id sozinho a cada INSERT — você nunca mais precisa informar esse valor na mão."
+        },
+        {
+          "id": "u6l4e2",
+          "type": "fill_blank",
+          "template": "CREATE TABLE fornecedores_v2 (id bigint ___ ALWAYS AS IDENTITY PRIMARY KEY, nome text);",
+          "correctAnswers": ["GENERATED"],
+          "hint": "Palavra que inicia a sintaxe de identidade automática.",
+          "explanation": "GENERATED ALWAYS AS IDENTITY é a sintaxe completa — GENERATED sozinho não funciona sem o resto."
         }
       ]
     }

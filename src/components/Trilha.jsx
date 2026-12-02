@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { CheckCircle2, Lock, PlayCircle } from 'lucide-react';
 import { getAllLessonsFlat } from '../curriculum/units.js';
 import './Trilha.css';
@@ -9,6 +10,7 @@ export default function Trilha({ progress, onSelectLesson, chapter }) {
   const flat = getAllLessonsFlat(); // ordem global, cruzando todos os capítulos
   const completed = new Set(progress.completedLessons);
   const flatIndexByLessonId = new Map(flat.map((entry, i) => [entry.lesson.id, i]));
+  const unitRefs = useRef({});
 
   function lessonStatus(lessonId) {
     if (completed.has(lessonId)) return 'done';
@@ -17,6 +19,19 @@ export default function Trilha({ progress, onSelectLesson, chapter }) {
     const prevLessonId = flat[flatIndex - 1].lesson.id;
     return completed.has(prevLessonId) ? 'available' : 'locked';
   }
+
+  // Unidade atual: a primeira com alguma lição ainda não concluída —
+  // ou a última unidade, se o capítulo inteiro já estiver terminado.
+  const currentUnit =
+    chapter.units.find((unit) => !unit.lessons.every((l) => completed.has(l.id))) || chapter.units[chapter.units.length - 1];
+
+  useEffect(() => {
+    const el = unitRefs.current[currentUnit?.id];
+    if (el) {
+      el.scrollIntoView({ block: 'start' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapter.id]);
 
   return (
     <div className="trilha">
@@ -30,7 +45,7 @@ export default function Trilha({ progress, onSelectLesson, chapter }) {
         const doneCount = unitLessons.filter((l) => l.status === 'done').length;
 
         return (
-          <section key={unit.id} className="unit-block">
+          <section key={unit.id} ref={(el) => (unitRefs.current[unit.id] = el)} className="unit-block">
             <div className="unit-header">
               <div className="unit-number">Unidade {unit.number}</div>
               <h3>{unit.title}</h3>

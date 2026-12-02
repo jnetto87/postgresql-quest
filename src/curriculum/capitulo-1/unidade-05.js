@@ -5,7 +5,7 @@ export default {
   "id": "u5",
   "number": 5,
   "title": "Manipulando Dados",
-  "description": "INSERT INTO, VALUES, UPDATE, SET e DELETE — e os cuidados ao alterar e excluir dados.",
+  "description": "INSERT INTO, VALUES, UPDATE, SET, DELETE, RETURNING e UPSERT — e os cuidados ao alterar e excluir dados.",
   "lessons": [
     {
       "id": "u5l1",
@@ -116,6 +116,68 @@ export default {
           ],
           "hint": "Mesma palavra usada no SELECT para indicar a tabela.",
           "explanation": "FROM indica de qual tabela a linha será removida — aqui, o efeito é apagar dados em vez de apenas lê-los."
+        }
+      ]
+    },
+    {
+      "id": "u5l4",
+      "title": "RETURNING: vendo o resultado sem precisar de um SELECT separado",
+      "intro": "RETURNING, no final de um INSERT, UPDATE ou DELETE, devolve as colunas que você pedir da linha afetada — sem precisar rodar um SELECT depois pra conferir o que aconteceu. É especialmente útil quando o próprio banco gera algum valor (como um id automático), porque é o único jeito de saber esse valor na hora, sem outra consulta.",
+      "example": {
+        "sql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (91, 'Suporte de Monitor', 'Eletronicos', 79.90, 15) RETURNING id, nome;",
+        "caption": "RETURNING id, nome devolve exatamente essas duas colunas da linha que acabou de ser inserida, no mesmo comando."
+      },
+      "exercises": [
+        {
+          "id": "u5l4e1",
+          "type": "find_error",
+          "buggyQuery": "INSERT INTO produtos (id, nome, preco) VALUES (93, 'Mouse Pad', 29.90) RETURN id;",
+          "options": [
+            { "id": "a", "text": "A palavra certa é RETURNING, não RETURN" },
+            { "id": "b", "text": "Falta a palavra TABLE antes de produtos" },
+            { "id": "c", "text": "id não pode ser devolvido, só colunas de texto" },
+            { "id": "d", "text": "RETURN deveria vir antes do INSERT, não depois" }
+          ],
+          "correctOptionId": "a",
+          "hint": "É quase a palavra certa, mas falta um pedaço dela.",
+          "explanation": "A palavra-chave é RETURNING (com -ING no final) — RETURN sozinho não existe nesse contexto e dá erro de sintaxe."
+        },
+        {
+          "id": "u5l4e2",
+          "type": "fill_blank",
+          "template": "INSERT INTO produtos (id, nome, preco) VALUES (93, 'Mouse Pad', 29.90) ___ id, nome;",
+          "correctAnswers": ["RETURNING"],
+          "hint": "Palavra que devolve colunas da linha afetada, no final do comando.",
+          "explanation": "RETURNING, no final do INSERT, devolve as colunas pedidas da linha que acabou de ser inserida."
+        }
+      ]
+    },
+    {
+      "id": "u5l5",
+      "title": "UPSERT: inserir ou atualizar, dependendo do caso",
+      "intro": "INSERT ... ON CONFLICT (coluna) DO UPDATE é o chamado UPSERT — tenta inserir uma linha nova, mas se já existir uma linha com o mesmo valor numa coluna protegida (geralmente a chave primária), atualiza essa linha existente em vez de dar erro de duplicata. EXCLUDED representa a linha que você tentou inserir, usada dentro do SET pra pegar os valores novos.",
+      "example": {
+        "sql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (1, 'Teclado Mecanico', 'Eletronicos', 299.90, 20) ON CONFLICT (id) DO UPDATE SET preco = EXCLUDED.preco, estoque = EXCLUDED.estoque;",
+        "caption": "Como já existe um produto com id 1, em vez de dar erro de chave duplicada, o preço e o estoque dele são atualizados pros novos valores."
+      },
+      "exercises": [
+        {
+          "id": "u5l5e1",
+          "type": "write_sql",
+          "mutates": true,
+          "prompt": "Tente inserir um produto com id 3 (que já existe), nome 'Monitor Ultrawide', categoria 'Eletronicos', preco 999.00 e estoque 10 — mas em vez de dar erro, faça o comando ATUALIZAR o preco e o estoque do produto existente para esses novos valores.",
+          "referenceSql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (3, 'Monitor Ultrawide', 'Eletronicos', 999.00, 10) ON CONFLICT (id) DO UPDATE SET preco = EXCLUDED.preco, estoque = EXCLUDED.estoque;",
+          "verifyQuery": "SELECT id, preco, estoque FROM produtos WHERE id = 3;",
+          "hint": "ON CONFLICT (id) DO UPDATE SET coluna = EXCLUDED.coluna;",
+          "explanation": "ON CONFLICT (id) detecta que já existe uma linha com id 3, e DO UPDATE SET ... = EXCLUDED.... atualiza os valores dela em vez de recusar a inserção."
+        },
+        {
+          "id": "u5l5e2",
+          "type": "fill_blank",
+          "template": "INSERT INTO produtos (id, nome, preco) VALUES (3, 'Monitor Ultrawide', 999.00) ON CONFLICT (id) DO ___ SET preco = EXCLUDED.preco;",
+          "correctAnswers": ["UPDATE"],
+          "hint": "O que fazer com a linha existente, em vez de recusar o INSERT.",
+          "explanation": "DO UPDATE SET é o que transforma o conflito de chave duplicada numa atualização, em vez de um erro."
         }
       ]
     }
