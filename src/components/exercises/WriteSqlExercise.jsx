@@ -15,7 +15,18 @@ import { compareResults } from '../../database/validator.js';
 // exercise.expectedErrorPattern (uma RegExp): o exercício só é considerado
 // certo se a consulta do aluno falhar E o erro real do Postgres bater com
 // esse padrão — não basta falhar por qualquer motivo.
-export default function WriteSqlExercise({ exercise, onCorrect }) {
+//
+// onAttempt(wasCorrect) é chamado toda vez que o aluno verifica uma
+// resposta — certa ou errada — pra alimentar a taxa de acerto nas
+// Estatísticas. onCorrect() continua separado: só dispara quando acerta,
+// porque é ele que soma XP e libera a próxima lição.
+//
+// Boa prática de terminal: exigimos o ";" no final, mesmo o PGlite não
+// precisando dele pra rodar uma consulta só. No psql de verdade, esquecer
+// o ";" faz o terminal ficar esperando o resto do comando, sem rodar nada
+// — um dos tropeços mais comuns de quem está começando. Essa checagem
+// roda ANTES de gastar uma consulta real no banco.
+export default function WriteSqlExercise({ exercise, onCorrect, onAttempt }) {
   const [sql, setSql] = useState('');
   const [result, setResult] = useState(null); // { columns, rows, error }
   const [status, setStatus] = useState('idle'); // idle | correct | incorrect
@@ -23,8 +34,30 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
   const [showHint, setShowHint] = useState(false);
   const [checking, setChecking] = useState(false);
 
+  function markCorrect() {
+    setStatus('correct');
+    onAttempt?.(true);
+    onCorrect();
+  }
+
+  function markIncorrect() {
+    setStatus('incorrect');
+    onAttempt?.(false);
+  }
+
   async function handleCheck() {
-    if (!sql.trim()) return;
+    const trimmed = sql.trim();
+    if (!trimmed) return;
+
+    if (!trimmed.endsWith(';')) {
+      setResult(null);
+      markIncorrect();
+      setFeedback(
+        '⚠️ Erro de sintaxe SQL: Parece que faltou um ";" no final da instrução. Verifique o comando e tente novamente.'
+      );
+      return;
+    }
+
     setChecking(true);
 
     if (exercise.expectFailure) {
@@ -35,16 +68,15 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
 
       if (studentExec.ok) {
         setResult(studentExec);
-        setStatus('incorrect');
+        markIncorrect();
         setFeedback('Essa consulta deveria ter sido RECUSADA pelo banco, mas ela rodou sem erro. Revise o que deveria impedir isso.');
       } else if (exercise.expectedErrorPattern.test(studentExec.error)) {
         setResult(studentExec);
-        setStatus('correct');
         setFeedback('Recusado pelo banco, exatamente como esperado!');
-        onCorrect();
+        markCorrect();
       } else {
         setResult(studentExec);
-        setStatus('incorrect');
+        markIncorrect();
         setFeedback(`Deu erro, mas não pelo motivo esperado: "${studentExec.error}". Revise sua consulta.`);
       }
       setChecking(false);
@@ -57,7 +89,7 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
       const studentExec = await runStudentQuery(sql);
       if (!studentExec.ok) {
         setResult(studentExec);
-        setStatus('incorrect');
+        markIncorrect();
         setFeedback(studentExec.error);
         setChecking(false);
         return;
@@ -74,11 +106,10 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
       await resetDemoData(); // limpa antes do próximo exercício
 
       if (comparison.match) {
-        setStatus('correct');
         setFeedback('A tabela ficou exatamente como esperado!');
-        onCorrect();
+        markCorrect();
       } else {
-        setStatus('incorrect');
+        markIncorrect();
         setFeedback(comparison.reason);
       }
       setChecking(false);
@@ -88,7 +119,7 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
     const studentResult = await runStudentQuery(sql);
     if (!studentResult.ok) {
       setResult(studentResult);
-      setStatus('incorrect');
+      markIncorrect();
       setFeedback(studentResult.error);
       setChecking(false);
       return;
@@ -97,11 +128,10 @@ export default function WriteSqlExercise({ exercise, onCorrect }) {
     const referenceResult = await runReferenceQuery(exercise.referenceSql);
     const comparison = compareResults(studentResult.rows, referenceResult.rows, exercise.referenceSql);
     if (comparison.match) {
-      setStatus('correct');
       setFeedback('Resultado correto!');
-      onCorrect();
+      markCorrect();
     } else {
-      setStatus('incorrect');
+      markIncorrect();
       setFeedback(comparison.reason);
     }
     setChecking(false);
