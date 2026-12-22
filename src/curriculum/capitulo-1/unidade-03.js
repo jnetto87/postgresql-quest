@@ -48,10 +48,10 @@ export default {
         {
           "id": "u3l2e1",
           "type": "write_sql",
-          "prompt": "Mostre os produtos da categoria 'Eletronicos' com estoque maior que 10.",
-          "referenceSql": "SELECT * FROM produtos WHERE categoria = 'Eletronicos' AND estoque > 10;",
+          "prompt": "Mostre os produtos da categoria 'Eletrônicos' com estoque maior que 10.",
+          "referenceSql": "SELECT * FROM produtos WHERE categoria = 'Eletrônicos' AND estoque > 10;",
           "hint": "Duas condições, ligadas por AND, texto entre aspas simples.",
-          "explanation": "AND exige as duas condições ao mesmo tempo: categoria = 'Eletronicos' AND estoque > 10 só retorna produtos que satisfazem ambas."
+          "explanation": "AND exige as duas condições ao mesmo tempo: categoria = 'Eletrônicos' AND estoque > 10 só retorna produtos que satisfazem ambas."
         },
         {
           "id": "u3l2e2",

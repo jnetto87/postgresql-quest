@@ -144,3 +144,23 @@ pre,
   color: var(--text-dim);
   font-size: 14px;
 }
+
+/* Títulos com a mesma família visual dos outros projetos do Jose */
+h1, h2, h3, .screen-title {
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Foco visível pra quem navega no teclado */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

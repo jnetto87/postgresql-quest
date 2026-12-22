@@ -54,13 +54,13 @@
 }
 
 .chapter-card:hover {
-  border-color: var(--accent-dark);
+  border-color: var(--secao-cor, var(--accent-dark));
   transform: translateY(-1px);
 }
 
 .chapter-card-selected {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--secao-cor, var(--accent));
+  background: color-mix(in srgb, var(--secao-cor, var(--accent)) 14%, transparent);
 }
 
 .chapter-card-top {
@@ -75,11 +75,11 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent);
+  color: var(--secao-cor, var(--accent));
 }
 
 .chapter-card-check {
-  color: var(--accent);
+  color: var(--secao-cor, var(--accent));
 }
 
 .chapter-card-title {
@@ -128,7 +128,7 @@
 
 .chapter-card-progress-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--secao-cor, var(--accent));
   transition: width 0.3s ease;
 }
 

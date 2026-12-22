@@ -58,8 +58,8 @@ export default {
           expectFailure: true,
           expectedErrorPattern: /more than one row returned by a subquery/i,
           prompt:
-            "Tente mostrar o produto cujo preço é IGUAL ao preço de algum produto da categoria 'Eletronicos', usando uma subconsulta com =. Como existem vários produtos eletrônicos, essa consulta DEVE dar erro.",
-          hint: "SELECT * FROM produtos WHERE preco = (SELECT preco FROM produtos WHERE categoria = 'Eletronicos');",
+            "Tente mostrar o produto cujo preço é IGUAL ao preço de algum produto da categoria 'Eletrônicos', usando uma subconsulta com =. Como existem vários produtos eletrônicos, essa consulta DEVE dar erro.",
+          hint: "SELECT * FROM produtos WHERE preco = (SELECT preco FROM produtos WHERE categoria = 'Eletrônicos');",
           explanation:
             '= espera um valor único dos dois lados. Como a subconsulta devolve vários preços (um por produto eletrônico), o Postgres recusa — esse é o erro clássico de confundir subconsulta de lista com subconsulta escalar.',
         },

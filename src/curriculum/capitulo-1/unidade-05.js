@@ -12,7 +12,7 @@ export default {
       "title": "INSERT INTO: adicionando registros",
       "intro": "INSERT INTO tabela (colunas) VALUES (valores); cria uma linha nova. Cada valor em VALUES corresponde, na mesma ordem, à coluna listada antes dele — a primeira coluna recebe o primeiro valor, e assim por diante.",
       "example": {
-        "setupSql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (9, 'Fone Bluetooth', 'Eletronicos', 129.90, 20);",
+        "setupSql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (9, 'Fone Bluetooth', 'Eletrônicos', 129.90, 20);",
         "sql": "SELECT * FROM produtos WHERE id = 9;",
         "caption": "Depois do INSERT, uma consulta SELECT confirma que a linha nova está lá."
       },
@@ -124,7 +124,7 @@ export default {
       "title": "RETURNING: vendo o resultado sem precisar de um SELECT separado",
       "intro": "RETURNING, no final de um INSERT, UPDATE ou DELETE, devolve as colunas que você pedir da linha afetada — sem precisar rodar um SELECT depois pra conferir o que aconteceu. É especialmente útil quando o próprio banco gera algum valor (como um id automático), porque é o único jeito de saber esse valor na hora, sem outra consulta.",
       "example": {
-        "sql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (91, 'Suporte de Monitor', 'Eletronicos', 79.90, 15) RETURNING id, nome;",
+        "sql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (91, 'Suporte de Monitor', 'Eletrônicos', 79.90, 15) RETURNING id, nome;",
         "caption": "RETURNING id, nome devolve exatamente essas duas colunas da linha que acabou de ser inserida, no mesmo comando."
       },
       "exercises": [
@@ -157,7 +157,7 @@ export default {
       "title": "UPSERT: inserir ou atualizar, dependendo do caso",
       "intro": "INSERT ... ON CONFLICT (coluna) DO UPDATE é o chamado UPSERT — tenta inserir uma linha nova, mas se já existir uma linha com o mesmo valor numa coluna protegida (geralmente a chave primária), atualiza essa linha existente em vez de dar erro de duplicata. EXCLUDED representa a linha que você tentou inserir, usada dentro do SET pra pegar os valores novos.",
       "example": {
-        "sql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (1, 'Teclado Mecanico', 'Eletronicos', 299.90, 20) ON CONFLICT (id) DO UPDATE SET preco = EXCLUDED.preco, estoque = EXCLUDED.estoque;",
+        "sql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (1, 'Teclado Mecânico', 'Eletrônicos', 299.90, 20) ON CONFLICT (id) DO UPDATE SET preco = EXCLUDED.preco, estoque = EXCLUDED.estoque;",
         "caption": "Como já existe um produto com id 1, em vez de dar erro de chave duplicada, o preço e o estoque dele são atualizados pros novos valores."
       },
       "exercises": [
@@ -165,8 +165,8 @@ export default {
           "id": "u5l5e1",
           "type": "write_sql",
           "mutates": true,
-          "prompt": "Tente inserir um produto com id 3 (que já existe), nome 'Monitor Ultrawide', categoria 'Eletronicos', preco 999.00 e estoque 10 — mas em vez de dar erro, faça o comando ATUALIZAR o preco e o estoque do produto existente para esses novos valores.",
-          "referenceSql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (3, 'Monitor Ultrawide', 'Eletronicos', 999.00, 10) ON CONFLICT (id) DO UPDATE SET preco = EXCLUDED.preco, estoque = EXCLUDED.estoque;",
+          "prompt": "Tente inserir um produto com id 3 (que já existe), nome 'Monitor Ultrawide', categoria 'Eletrônicos', preco 999.00 e estoque 10 — mas em vez de dar erro, faça o comando ATUALIZAR o preco e o estoque do produto existente para esses novos valores.",
+          "referenceSql": "INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES (3, 'Monitor Ultrawide', 'Eletrônicos', 999.00, 10) ON CONFLICT (id) DO UPDATE SET preco = EXCLUDED.preco, estoque = EXCLUDED.estoque;",
           "verifyQuery": "SELECT id, preco, estoque FROM produtos WHERE id = 3;",
           "hint": "ON CONFLICT (id) DO UPDATE SET coluna = EXCLUDED.coluna;",
           "explanation": "ON CONFLICT (id) detecta que já existe uma linha com id 3, e DO UPDATE SET ... = EXCLUDED.... atualiza os valores dela em vez de recusar a inserção."

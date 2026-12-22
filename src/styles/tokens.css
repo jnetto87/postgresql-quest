@@ -25,9 +25,23 @@
   --amber: #f0b858;
   --red: #f0675f;
   --blue: #5b9df0;
+  /* Azul do PostgreSQL: cor de apoio (links, destaques de marca) */
+  --pg-blue: #336791;
+  --pg-blue-light: #6aa9d8;
+  /* Uma cor por seção/minicurso — preparando o terreno pra trilha crescer */
+  --secao-1: #4fd1a5;
+  --secao-2: #5b9df0;
+  --secao-3: #b18cff;
+  --secao-4: #f0b858;
+  --secao-5: #f0675f;
+  --minicurso-seguranca: #f0675f;
+  --minicurso-orm: #6aa9d8;
+  --minicurso-excel: #57c785;
+  --minicurso-dados: #f0b858;
+  --minicurso-pandas: #b18cff;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
 }

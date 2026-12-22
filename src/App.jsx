@@ -4,12 +4,13 @@
 // (Header + conteúdo + FooterNav). Lógica de cabeçalho/rodapé mora em
 // src/layout/ — veja os comentários lá pra adicionar algo novo.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './layout/header/Header.jsx';
 import FooterNav from './layout/footer/FooterNav.jsx';
 import { FOOTER_TABS } from './layout/footer/tabs/index.js';
 import { CHAPTERS } from './curriculum/units.js';
 import LessonView from './components/LessonView.jsx';
+import Welcome from './components/Welcome.jsx';
 import SyncPanel from './components/SyncPanel.jsx';
 import StreakDetailPanel from './components/StreakDetailPanel.jsx';
 import XpDetailPanel from './components/XpDetailPanel.jsx';
@@ -34,6 +35,13 @@ export default function App() {
   const [streakOpen, setStreakOpen] = useState(false);
   const [xpOpen, setXpOpen] = useState(false);
   const [chaptersOpen, setChaptersOpen] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(
+    () => !localStorage.getItem('psql-quest-welcome-visto')
+  );
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [selectedChapterId, activeTabId]);
 
   if (loading || !progress) {
     return (
@@ -45,6 +53,17 @@ export default function App() {
   }
 
   const chapterId = selectedChapterId || pickDefaultChapterId(progress);
+
+  // Próxima lição na sequência: mesma unidade, senão a primeira da próxima
+  // unidade/capítulo. Null quando é a última lição de tudo.
+  function findNextSelection({ unit, lesson }) {
+    const flat = CHAPTERS.flatMap((chapter) =>
+      chapter.units.flatMap((u) => u.lessons.map((l) => ({ unit: u, lesson: l })))
+    );
+    const idx = flat.findIndex((item) => item.lesson.id === lesson.id && item.unit.id === unit.id);
+    return idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null;
+  }
+  const nextSelection = selection ? findNextSelection(selection) : null;
 
   const appState = { progress, syncStatus };
   const actions = {
@@ -60,13 +79,22 @@ export default function App() {
       <Header appState={appState} actions={actions} />
 
       <main className="app-main">
-        {selection ? (
+        {showWelcome && progress.completedLessons.length === 0 ? (
+          <Welcome
+            onStart={() => {
+              localStorage.setItem('psql-quest-welcome-visto', '1');
+              setShowWelcome(false);
+            }}
+          />
+        ) : selection ? (
           <LessonView
+            key={selection.lesson.id}
             unit={selection.unit}
             lesson={selection.lesson}
             onBack={() => setSelection(null)}
             onComplete={completeLesson}
             completeExercise={completeExercise}
+            onNextLesson={nextSelection ? () => setSelection(nextSelection) : null}
           />
         ) : (
           <ActiveTab.Screen

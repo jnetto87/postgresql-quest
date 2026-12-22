@@ -44,14 +44,14 @@ INSERT INTO clientes (id, nome, email, cidade, idade, data_cadastro) VALUES
   (8, 'Heitor Castro', 'heitor.castro@email.com', 'Recife', 52, '2020-12-30');
 
 INSERT INTO produtos (id, nome, categoria, preco, estoque) VALUES
-  (1, 'Teclado Mecanico', 'Eletronicos', 349.90, 12),
-  (2, 'Mouse Sem Fio', 'Eletronicos', 89.90, 30),
-  (3, 'Monitor 24 polegadas', 'Eletronicos', 899.00, 5),
-  (4, 'Cadeira Gamer', 'Moveis', 1299.00, 3),
-  (5, 'Mesa de Escritorio', 'Moveis', 749.50, 0),
-  (6, 'Headset Bluetooth', 'Eletronicos', 199.90, 18),
-  (7, 'Luminaria de Mesa', 'Moveis', 59.90, 40),
-  (8, 'Webcam Full HD', 'Eletronicos', 159.00, 9),
+  (1, 'Teclado Mecânico', 'Eletrônicos', 349.90, 12),
+  (2, 'Mouse Sem Fio', 'Eletrônicos', 89.90, 30),
+  (3, 'Monitor 24 polegadas', 'Eletrônicos', 899.00, 5),
+  (4, 'Cadeira Gamer', 'Móveis', 1299.00, 3),
+  (5, 'Mesa de Escritório', 'Móveis', 749.50, 0),
+  (6, 'Headset Bluetooth', 'Eletrônicos', 199.90, 18),
+  (7, 'Luminária de Mesa', 'Móveis', 59.90, 40),
+  (8, 'Webcam Full HD', 'Eletrônicos', 159.00, 9),
   (90, 'Mochila para Notebook', NULL, 119.90, 25);
 
 INSERT INTO pedidos (id, cliente_id, produto_id, quantidade, data_pedido) VALUES

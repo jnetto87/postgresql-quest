@@ -49,14 +49,7 @@ export default function WriteSqlExercise({ exercise, onCorrect, onAttempt }) {
     const trimmed = sql.trim();
     if (!trimmed) return;
 
-    if (!trimmed.endsWith(';')) {
-      setResult(null);
-      markIncorrect();
-      setFeedback(
-        '⚠️ Erro de sintaxe SQL: Parece que faltou um ";" no final da instrução. Verifique o comando e tente novamente.'
-      );
-      return;
-    }
+    // Ponto e vírgula final é opcional no PostgreSQL — não reprova por isso.
 
     setChecking(true);
 

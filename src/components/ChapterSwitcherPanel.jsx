@@ -30,6 +30,7 @@ export default function ChapterSwitcherPanel({ open, onClose, progress, selected
               <button
                 key={chapter.id}
                 className={`chapter-card ${isSelected ? 'chapter-card-selected' : ''}`}
+                style={{ '--secao-cor': `var(--secao-${chapter.number}, var(--accent))` }}
                 onClick={() => {
                   onSelectChapter(chapter.id);
                   onClose();

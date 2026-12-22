@@ -12,7 +12,7 @@ export default {
       "title": "Revisão: filtros e ordenação",
       "intro": "Antes do desafio final, vamos combinar o que você aprendeu nas Unidades 3 e 4: filtrar com WHERE e múltiplas condições, e organizar o resultado com ORDER BY.",
       "example": {
-        "sql": "SELECT nome, preco FROM produtos WHERE categoria = 'Eletronicos' ORDER BY preco DESC;",
+        "sql": "SELECT nome, preco FROM produtos WHERE categoria = 'Eletrônicos' ORDER BY preco DESC;",
         "caption": "WHERE filtra, ORDER BY organiza — os dois trabalhando juntos."
       },
       "exercises": [

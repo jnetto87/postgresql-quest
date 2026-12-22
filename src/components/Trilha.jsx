@@ -34,7 +34,7 @@ export default function Trilha({ progress, onSelectLesson, chapter }) {
   }, [chapter.id]);
 
   return (
-    <div className="trilha">
+    <div className="trilha" style={{ '--secao-cor': `var(--secao-${chapter.number}, var(--accent))` }}>
       <div className="chapter-heading">
         <span className="chapter-number">Seção {chapter.number}</span>
         <h2>{chapter.title}</h2>

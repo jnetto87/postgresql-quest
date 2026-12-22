@@ -15,12 +15,13 @@ const EXERCISE_COMPONENTS = {
   find_error: FindErrorExercise,
 };
 
-export default function LessonView({ unit, lesson, onBack, onComplete, completeExercise }) {
+export default function LessonView({ unit, lesson, onBack, onComplete, completeExercise, onNextLesson }) {
   const [step, setStep] = useState('intro'); // 'intro' | exercise index | 'done'
   const [exampleResult, setExampleResult] = useState(null);
   const [loadingDb, setLoadingDb] = useState(true);
 
   useEffect(() => {
+    window.scrollTo({ top: 0 });
     let cancelled = false;
     setLoadingDb(true);
     resetDemoData().then(async () => {
@@ -56,8 +57,10 @@ export default function LessonView({ unit, lesson, onBack, onComplete, completeE
     }
   }
 
+  // Progresso honesto: conta só exercícios já concluídos, não o atual.
   const progressPct =
-    step === 'intro' ? 0 : step === 'done' ? 100 : Math.round(((currentIndex + 1) / exercises.length) * 100);
+    step === 'intro' ? 0 : step === 'done' ? 100 : Math.round((currentIndex / exercises.length) * 100);
+  const lessonNumber = unit.lessons.findIndex((l) => l.id === lesson.id) + 1;
 
   return (
     <div className="lesson-view">
@@ -74,7 +77,7 @@ export default function LessonView({ unit, lesson, onBack, onComplete, completeE
         {step === 'intro' && (
           <div className="lesson-intro">
             <div className="unit-tag">
-              Unidade {unit.number} · Lição {lesson.title}
+              Unidade {unit.number} · Lição {lessonNumber} de {unit.lessons.length}
             </div>
             <h2>{lesson.title}</h2>
             <p className="lesson-intro-text">{lesson.intro}</p>
@@ -110,9 +113,20 @@ export default function LessonView({ unit, lesson, onBack, onComplete, completeE
             <PartyPopper size={48} />
             <h2>Lição concluída!</h2>
             <p>Você mandou bem em "{lesson.title}". +15 XP de bônus.</p>
-            <button className="btn btn-primary btn-block" onClick={onBack}>
-              Voltar para a trilha
-            </button>
+            {onNextLesson ? (
+              <>
+                <button className="btn btn-primary btn-block" onClick={onNextLesson}>
+                  Próxima lição <ArrowRight size={16} />
+                </button>
+                <button className="btn btn-block" onClick={onBack} style={{ marginTop: 10 }}>
+                  Voltar para a trilha
+                </button>
+              </>
+            ) : (
+              <button className="btn btn-primary btn-block" onClick={onBack}>
+                Voltar para a trilha
+              </button>
+            )}
           </div>
         )}
       </div>

@@ -8,7 +8,7 @@
 }
 
 .chapter-number {
-  color: var(--blue);
+  color: var(--secao-cor, var(--blue));
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
@@ -29,7 +29,7 @@
 }
 
 .unit-number {
-  color: var(--accent);
+  color: var(--secao-cor, var(--accent));
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
@@ -77,16 +77,16 @@
 
 .lesson-node:not(:disabled):hover {
   transform: translateY(-1px);
-  border-color: var(--accent-dark);
+  border-color: var(--secao-cor, var(--accent-dark));
 }
 
 .lesson-node-done {
-  border-color: var(--accent-dark);
-  background: var(--accent-soft);
+  border-color: var(--secao-cor, var(--accent-dark));
+  background: color-mix(in srgb, var(--secao-cor, var(--accent)) 14%, transparent);
 }
 
 .lesson-node-done .lesson-node-icon {
-  color: var(--accent);
+  color: var(--secao-cor, var(--accent));
 }
 
 .lesson-node-available .lesson-node-icon {
