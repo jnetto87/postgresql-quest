@@ -109,6 +109,12 @@ export default function WriteSqlExercise({ exercise, onCorrect, onAttempt }) {
       return;
     }
 
+    // setupSql também vale pra SELECT comum (ex.: tabela JSONB criada
+    // só pro exercício) — roda antes do aluno e antes da referência.
+    if (exercise.setupSql) {
+      await resetDemoData();
+      await runSetupSql(exercise.setupSql);
+    }
     const studentResult = await runStudentQuery(sql);
     if (!studentResult.ok) {
       setResult(studentResult);
@@ -118,6 +124,10 @@ export default function WriteSqlExercise({ exercise, onCorrect, onAttempt }) {
       return;
     }
     setResult(studentResult);
+    if (exercise.setupSql) {
+      await resetDemoData();
+      await runSetupSql(exercise.setupSql);
+    }
     const referenceResult = await runReferenceQuery(exercise.referenceSql);
     const comparison = compareResults(studentResult.rows, referenceResult.rows, exercise.referenceSql);
     if (comparison.match) {

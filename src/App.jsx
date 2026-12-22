@@ -43,6 +43,47 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [selectedChapterId, activeTabId]);
 
+  // Links por lição/aba via hash: #/secao/3/unidade/5/licao/2, #/descobrir
+  // Dá pra compartilhar a lição exata e o botão Voltar do navegador funciona.
+  function hashForSelection({ unit, lesson }) {
+    const chapter = CHAPTERS.find((c) => c.units.some((u) => u.id === unit.id));
+    const lessonNumber = unit.lessons.findIndex((l) => l.id === lesson.id) + 1;
+    return `#/secao/${chapter.number}/unidade/${unit.number}/licao/${lessonNumber}`;
+  }
+  function applyHash() {
+    const hash = window.location.hash;
+    const m = hash.match(/^#\/secao\/(\d+)\/unidade\/(\d+)\/licao\/(\d+)$/);
+    if (m) {
+      const chapter = CHAPTERS.find((c) => c.number === Number(m[1]));
+      const unit = chapter?.units.find((u) => u.number === Number(m[2]));
+      const lesson = unit?.lessons[Number(m[3]) - 1];
+      if (unit && lesson) {
+        setSelectedChapterId(chapter.id);
+        setSelection({ unit, lesson });
+        setShowWelcome(false);
+        return;
+      }
+    }
+    const tab = FOOTER_TABS.find((t) => hash === `#/${t.id}`);
+    if (tab) {
+      setSelection(null);
+      setActiveTabId(tab.id);
+    } else if (!hash || hash === '#/') {
+      setSelection(null);
+    }
+  }
+  useEffect(() => {
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const target = selection ? hashForSelection(selection) : `#/${activeTabId}`;
+    if (window.location.hash !== target) window.history.pushState(null, '', target);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selection, activeTabId]);
+
   if (loading || !progress) {
     return (
       <div className="app-loading">
